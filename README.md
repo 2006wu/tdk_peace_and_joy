@@ -20,3 +20,9 @@ docker compose -f docker/compose.yml config
 預設從目前 checkout 掛載工作區。若工作區另有位置，可以用 `TDK_CATKIN_WS` 或 `TDK_ROS2_WS` 指定。ROS 1 與 ROS 2 工作區請分別在對應的發行版下使用 `catkin_make`、`colcon build`。
 
 這份 Compose 預期 Linux 主機與實際 USB／序列埠。啟動前請核對裝置、顯示和網路設定。橋接依 [bridge.yml](docker/bridge.yml) 的主題清單執行。
+
+## 橋接設定檢查
+
+在裝有 PyYAML 的環境執行 `python3 scripts/check_bridge.py`，核對主題名稱、重複項目、訊息型別及佇列設定。載入 ROS 2 Humble 後加上 `--ros2`，可以另外檢查訊息介面是否已安裝。兩項檢查都可在未連接裝置時執行。
+
+執行 `./scripts/smoke_bridge.sh` 可在沒有對外網路和硬體的 amd64 Docker 容器中，用兩個測試主題核對 ROS 1 到 ROS 2 和反向傳遞。腳本使用固定版本的通訊映像，可用 `TDK_BRIDGE_IMAGE` 指定相容映像。
