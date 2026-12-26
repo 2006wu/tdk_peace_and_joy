@@ -12,7 +12,7 @@ services:
     command: "rosmaster --core"
     network_mode: host
     volumes:
-      - ~/tdk_peace_and_joy/catkin_ws:/catkin_ws/
+      - "${TDK_CATKIN_WS:-../catkin_ws}:/catkin_ws"
       - /dev/bus/usb:/dev/bus/usb
     working_dir: /catkin_ws
     stop_grace_period: 1s
@@ -60,7 +60,7 @@ services:
       # Shared Memory
       - /dev/shm:/dev/shm
       - ./bridge.yml:/bridge.yml
-      - ~/tdk_peace_and_joy/ros2_ws:/ros2_ws/
+      - "${TDK_ROS2_WS:-../ros2_ws}:/ros2_ws"
     working_dir: /ros2_ws
 
   ros1:
@@ -71,7 +71,7 @@ services:
     network_mode: host
     privileged: true
     volumes:
-      - ~/tdk_peace_and_joy/catkin_ws:/catkin_ws/
+      - "${TDK_CATKIN_WS:-../catkin_ws}:/catkin_ws"
       - /dev/bus/usb:/dev/bus/usb
     devices:
       - /dev/ttyACM0:/dev/ttyACM0
@@ -113,7 +113,7 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw      
       - $HOME/.Xauthority:/root/.Xauthority:rw
       - /dev:/dev
-      - ~/tdk_peace_and_joy/ros2_ws:/ros2_ws/
+      - "${TDK_ROS2_WS:-../ros2_ws}:/ros2_ws"
     working_dir: /ros2_ws
     command: bash
     # command: /bin/bash -c "apt update && apt install -y ros-humble-rmw-cyclonedds-cpp && source /opt/ros/humble/setup.bash && bash"
@@ -131,7 +131,7 @@ services:
     container_name: tdk-realsense
     volumes:
       - /dev:/dev
-      - ~/tdk_peace_and_joy/ros2_ws:/ros2_ws/
+      - "${TDK_ROS2_WS:-../ros2_ws}:/ros2_ws"
     working_dir: /ros2_ws
     environment:
       - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp

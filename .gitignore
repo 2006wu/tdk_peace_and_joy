@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+/catkin_ws/build/
+/catkin_ws/devel/
+/catkin_ws/install/
+/catkin_ws/log/
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
